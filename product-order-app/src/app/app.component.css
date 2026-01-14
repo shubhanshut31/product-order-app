@@ -1,0 +1,13 @@
+table {
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+select,
+button {
+    padding: 6px;
+}
+
+button {
+    cursor: pointer;
+}

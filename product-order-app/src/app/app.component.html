@@ -1,0 +1,57 @@
+<h2>Product Order List</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Product Name</th>
+        <th>Quantity</th>
+        <th>Action</th>
+    </tr>
+
+    <tr *ngFor="let row of rows; let i = index">
+        <td>
+            <select [(ngModel)]="row.product">
+                <option value="">Choose Product</option>
+                <option *ngFor="let p of products" [value]="p">
+                    {{ p }}
+                </option>
+            </select>
+        </td>
+
+        <td>
+            <select [(ngModel)]="row.quantity">
+                <option value="">Choose Quantity</option>
+                <option *ngFor="let q of quantities" [value]="q">
+                    {{ q }}
+                </option>
+            </select>
+        </td>
+
+        <td>
+            <button (click)="addRow(i)">ADD</button>
+        </td>
+    </tr>
+</table>
+
+<br>
+
+<button (click)="showOrder()">Show Order</button>
+
+<hr>
+
+<h3 *ngIf="finalOrder.length">My Order</h3>
+
+<table *ngIf="finalOrder.length" border="1" cellpadding="8">
+    <tr>
+        <th>Product Name</th>
+        <th>Quantity</th>
+    </tr>
+
+    <tr *ngFor="let item of finalOrder">
+        <td>{{ item.product }}</td>
+        <td>{{ item.quantity }}</td>
+    </tr>
+</table>
+
+<br>
+
+<button (click)="speakOrder()">What is my Order?</button>
