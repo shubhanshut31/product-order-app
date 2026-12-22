@@ -3,7 +3,6 @@
 A simple **Product Order Application** that allows users to browse products, add them to a cart, and place orders. This application demonstrates a full-stack workflow including product management, order processing, and user authentication.
 
 ---
-
 ## Features
 
 ### User Features
